@@ -1,0 +1,11 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pipx run ruff check --isolated --select E9,F,B,PLE --ignore F401,F541,F811,F841,B007,B008,B904,B905 .
